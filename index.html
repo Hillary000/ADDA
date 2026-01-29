@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cholera Monitoring Dashboard - Ndilande, Blantyre</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="header">
+        <h1>
+            <span>🏥</span>
+            Cholera Monitoring Dashboard - Ndilande, Blantyre
+        </h1>
+        <p>Real-time outbreak tracking and precipitation monitoring • Last updated: <span id="lastUpdate">2 hours ago</span></p>
+    </div>
+
+    <div class="dashboard-layout">
+        <!-- LEFT PANEL - Information -->
+        <div class="left-panel">
+            <!-- Alert Section -->
+            <div class="alert-section">
+                <div class="alert-box">
+                    <div class="alert-icon">⚠️</div>
+                    <div class="alert-content">
+                        <h4>Active Outbreak Alert</h4>
+                        <p>Elevated cholera cases detected in 3 high-risk zones. Enhanced surveillance and water treatment recommended.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Section -->
+            <div class="stats-section">
+                <div class="section-title">
+                    <span>📊</span>
+                    Key Statistics
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Total Cases</div>
+                    <div class="stat-value">
+                        <span class="stat-icon">👥</span>
+                        <span id="totalCases">0</span>
+                    </div>
+                    <div class="stat-change">↑ 12% increase this week</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Active Cases</div>
+                    <div class="stat-value">
+                        <span class="stat-icon">🔴</span>
+                        <span id="activeCases">0</span>
+                    </div>
+                    <div class="stat-change">↑ 8% increase this week</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Recovered</div>
+                    <div class="stat-value">
+                        <span class="stat-icon">✅</span>
+                        <span id="recovered">0</span>
+                    </div>
+                    <div class="stat-change">↑ 15% increase this week</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Deaths</div>
+                    <div class="stat-value">
+                        <span class="stat-icon">🪦</span>
+                        <span id="deaths">0</span>
+                    </div>
+                    <div class="stat-change">Stable - no change</div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-section">
+                <div class="section-title">
+                    <span>📈</span>
+                    Trends
+                </div>
+
+                <div class="chart-container">
+                    <strong style="font-size: 13px; color: #2c3e50;">Cases vs Precipitation</strong>
+                    <div class="chart-wrapper">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <strong style="font-size: 13px; color: #2c3e50;">Daily New Cases</strong>
+                    <div class="chart-wrapper">
+                        <canvas id="dailyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Table Section -->
+            <div class="table-section">
+                <div class="section-title">
+                    <span>📋</span>
+                    Area Details
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Area</th>
+                            <th>Cases</th>
+                            <th>Risk</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Data populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL - Map -->
+        <div class="right-panel">
+            <!-- Map Controls -->
+            <div class="map-controls">
+                <h3>🗺️ Map Filters</h3>
+                <button class="filter-btn active" onclick="filterMap('all')">
+                    All Zones
+                </button>
+                <button class="filter-btn" onclick="filterMap('high')">
+                    High Risk Only
+                </button>
+                <button class="filter-btn" onclick="filterMap('water')">
+                    Water Sources
+                </button>
+                <button class="filter-btn" onclick="filterMap('recent')">
+                    Recent Cases (24h)
+                </button>
+
+                <div class="legend-section">
+                    <strong style="font-size: 12px; color: #2c3e50; display: block; margin-bottom: 10px;">Legend</strong>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: #dc3545;"></div>
+                        <span>Critical (20+)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: #fd7e14;"></div>
+                        <span>High (15-19)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: #ffc107;"></div>
+                        <span>Moderate (5-14)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: #28a745;"></div>
+                        <span>Low (1-4)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: #17a2b8;"></div>
+                        <span>Water Source</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="map"></div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
